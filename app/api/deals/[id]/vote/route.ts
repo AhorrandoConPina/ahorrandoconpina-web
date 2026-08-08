@@ -7,11 +7,11 @@
 // Postgres trigger defined in db/schema.sql — no manual recompute here.
 
 import { NextRequest, NextResponse } from "next/server";
-import { createRouteHandlerClient } from "@supabase/auth-helpers-nextjs";
-import { cookies } from "next/headers";
+import { createSupabaseRouteClient } from "@/lib/supabase-server";
 
-export async function POST(req: NextRequest, { params }: { params: { id: string } }) {
-  const supabase = createRouteHandlerClient({ cookies });
+export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id: dealId } = await params;
+  const supabase = await createSupabaseRouteClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -24,8 +24,6 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
   if (direction !== 1 && direction !== -1) {
     return NextResponse.json({ error: "direction debe ser 1 o -1" }, { status: 400 });
   }
-
-  const dealId = params.id;
 
   const { data: existingVote } = await supabase
     .from("votes")

@@ -3,6 +3,20 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  /* AhorrandoConPina brand palette: pink (personality) + amber (deals/savings) */
+  --brand-pink-50: #FBEAF0;
+  --brand-pink-100: #F4C0D1;
+  --brand-pink-400: #D4537E;
+  --brand-pink-600: #993556;
+  --brand-pink-800: #72243E;
+  --brand-pink-900: #4B1528;
+
+  --brand-amber-50: #FAEEDA;
+  --brand-amber-100: #FAC775;
+  --brand-amber-400: #BA7517;
+  --brand-amber-800: #633806;
+  --brand-amber-900: #412402;
 }
 
 @theme inline {
@@ -10,6 +24,19 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  --color-brand-pink-50: var(--brand-pink-50);
+  --color-brand-pink-100: var(--brand-pink-100);
+  --color-brand-pink-400: var(--brand-pink-400);
+  --color-brand-pink-600: var(--brand-pink-600);
+  --color-brand-pink-800: var(--brand-pink-800);
+  --color-brand-pink-900: var(--brand-pink-900);
+
+  --color-brand-amber-50: var(--brand-amber-50);
+  --color-brand-amber-100: var(--brand-amber-100);
+  --color-brand-amber-400: var(--brand-amber-400);
+  --color-brand-amber-800: var(--brand-amber-800);
+  --color-brand-amber-900: var(--brand-amber-900);
 }
 
 @media (prefers-color-scheme: dark) {

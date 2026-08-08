@@ -3,16 +3,16 @@
 // Body for POST: { body: string, parent_comment_id?: string }
 
 import { NextRequest, NextResponse } from "next/server";
-import { createRouteHandlerClient } from "@supabase/auth-helpers-nextjs";
-import { cookies } from "next/headers";
+import { createSupabaseRouteClient } from "@/lib/supabase-server";
 
-export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
-  const supabase = createRouteHandlerClient({ cookies });
+export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id: dealId } = await params;
+  const supabase = await createSupabaseRouteClient();
 
   const { data, error } = await supabase
     .from("comments")
     .select("id, body, parent_comment_id, created_at, is_deleted, profiles(username, avatar_url)")
-    .eq("deal_id", params.id)
+    .eq("deal_id", dealId)
     .order("created_at", { ascending: true });
 
   if (error) {
@@ -23,8 +23,9 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
   return NextResponse.json({ comments: data });
 }
 
-export async function POST(req: NextRequest, { params }: { params: { id: string } }) {
-  const supabase = createRouteHandlerClient({ cookies });
+export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id: dealId } = await params;
+  const supabase = await createSupabaseRouteClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -44,7 +45,7 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
   const { data, error } = await supabase
     .from("comments")
     .insert({
-      deal_id: params.id,
+      deal_id: dealId,
       user_id: user.id,
       parent_comment_id: parent_comment_id ?? null,
       body: body.trim(),
